@@ -675,6 +675,9 @@ before packages are loaded."
     (global-set-key (kbd "C-h x") #'helpful-command)
     :ensure t)
 
+  ;; Justfile is like Makefiles
+  (use-package just-mode
+    :ensure t)
 
   ;; Markdown
   ;; When I'm on a Mac, try using the Marked application for live previews.
