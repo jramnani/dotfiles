@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+# The macOS prompt which prompts you for a password is not
+# very helpful in telling you what program is triggering the
+# prompt.  All you get is a process name, which is usually
+# called on behalf of another program.
+
+PROGRAM_NAME=$1
+
+if [[ -z $PROGRAM_NAME ]]; then
+    echo "What program is prompting me for my password?"
+    echo "Usage: $0 PROGRAM_NAME"
+    exit 1
+fi
+
+if ! which pstree 1>/dev/null; then
+    echo "This program depends on pstree being installed."
+    exit 1
+fi
+
+echo "What program is prompting for my password?"
+for p in $(pgrep -f "$PROGRAM_NAME"); do
+    pstree -p $p
+done
