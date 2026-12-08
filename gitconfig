@@ -29,9 +29,6 @@
     autocrlf = input
     excludesfile = ~/.gitignore_global
 
-[credential]
-    helper = cache --timeout=3600
-
 [diff]
     submodule = log
     noprefix = true
