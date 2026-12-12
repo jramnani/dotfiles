@@ -26,7 +26,9 @@
 # Just sets the key type and work factor for now.
 # Inspired by: https://blog.g3rt.nl/upgrade-your-ssh-keys.html
 
-KEY_TYPE=ed25519
+# The default in OpenSSH will be P-384 soon. Valid values are: 384 or 521
+KEY_TYPE=ecdsa
+CURVE=384
 WORK_FACTOR=100
 
-ssh-keygen -t $KEY_TYPE -a $WORK_FACTOR $@
+ssh-keygen -t $KEY_TYPE -b $CURVE -a $WORK_FACTOR $@
