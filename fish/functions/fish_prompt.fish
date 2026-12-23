@@ -28,6 +28,10 @@ function fish_prompt -d "Write out the prompt"
         printf ' hg:(%s)' (__hg_status_prompt)
     end
 
+    if command -q kubectl
+        printf ' k8s:(%s:%s)' (kubectl config current-context) (kubectl config view --minify -o jsonpath='{..namespace}')
+    end
+
     printf '\n'
 
     set_color normal
