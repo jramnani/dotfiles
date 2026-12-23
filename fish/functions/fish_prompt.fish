@@ -17,14 +17,14 @@ function fish_prompt -d "Write out the prompt"
     end
 
     # Git branch and status
-    if which git > /dev/null 2>&1
+    if command -q git
         if git rev-parse --git-dir > /dev/null 2>&1
             printf ' git:%s' (__fish_git_prompt | sed -e 's/^ //')
         end
     end
 
     # Mercurial branch and status
-    if which hg > /dev/null 2>&1; and __find_hg_root
+    if command -q hg; and __find_hg_root
         printf ' hg:(%s)' (__hg_status_prompt)
     end
 
